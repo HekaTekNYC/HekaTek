@@ -1,12 +1,15 @@
 import React, {useRef, useState} from "react"
-import emailjs from "@emailjs/browser"
 
 import Button from "../button/Button"
+import Honeypot from "../honeypot/Honeypot"
+import submitForm from "../../utils/submitForm"
+import {TOO_FAST_MESSAGE} from "../../utils/tooFast.mjs"
 
 import "./contact-form.scss"
 
 const ContactForm = () => {
   const form = useRef()
+  const [renderedAt] = useState(() => performance.now())
   const [showModal, setShowModal] = useState(false)
   const [modalContent, setModalContent] = useState({title: "", message: ""})
   const [firstNameFocused, setFirstNameFocused] = useState(false)
@@ -73,37 +76,32 @@ const ContactForm = () => {
       return
     }
 
-    emailjs
-      .sendForm(
-        "service_k3llmpr",
-        "template_333qtvl",
-        form.current,
-        "3M9sCaTmKUO1g2SRA"
-      )
-      .then(
-        result => {
-          setModalContent({
-            title: "Message Sent!",
-            message: "We will get back to you within 48 hours.",
-          })
-          setShowModal(true)
-          form.current.reset()
-        },
-        error => {
-          setModalContent({
-            title: "Oops!",
-            message: (
-              <span>
-                Contact form failed to submit. Please feel free to email us at{" "}
-                <a className="modal-link" href="mailto:hekateknyc@gmail.com">
-                  hekateknyc@gmail.com.
-                </a>
-              </span>
-            ),
-          })
-          setShowModal(true)
-        }
-      )
+    submitForm("contact", form.current, renderedAt).then(
+      result => {
+        setModalContent({
+          title: "Message Sent!",
+          message: "We will get back to you within 48 hours.",
+        })
+        setShowModal(true)
+        form.current.reset()
+      },
+      error => {
+        setModalContent({
+          title: "Oops!",
+          message: error.tooFast ? (
+            TOO_FAST_MESSAGE
+          ) : (
+            <span>
+              Contact form failed to submit. Please feel free to email us at{" "}
+              <a className="modal-link" href="mailto:hekateknyc@gmail.com">
+                hekateknyc@gmail.com.
+              </a>
+            </span>
+          ),
+        })
+        setShowModal(true)
+      }
+    )
   }
 
   const isValidEmail = email => {
@@ -115,6 +113,7 @@ const ContactForm = () => {
     <>
       <div className="contact-form-container">
         <form ref={form} onSubmit={sendEmail} className="form">
+          <Honeypot />
           <h3 className="contact-form-header">Send a Message</h3>
           <div className="form-group contact-name">
             <div className="first-name">
