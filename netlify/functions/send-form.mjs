@@ -6,6 +6,11 @@ const EMAILJS_URL = "https://api.emailjs.com/api/v1.0/email/send"
 const MAX_FIELD_LENGTH = 5000
 const MIN_ELAPSED_MS = 3000
 
+// Random-string filter
+const FILTERED_FIELDS = ["from_name", "from_last_name", "message"]
+const MIN_RANDOM_LENGTH = 12
+const MIN_CASE_SWITCHES = 4
+
 // Accepted forms
 const FORMS = {
   contact: {
@@ -76,6 +81,20 @@ const isValid = (required, fields) =>
   /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.from_email)
 
 /**
+ * Detects one long run of letters that jumps from lower to upper case often.
+ * @param {string} value
+ * @returns {boolean}
+ */
+const looksRandom = value => {
+  const text = value.normalize("NFC")
+  return (
+    text.length >= MIN_RANDOM_LENGTH &&
+    /^\p{L}+$/u.test(text) &&
+    (text.match(/\p{Ll}\p{Lu}/gu)?.length ?? 0) >= MIN_CASE_SWITCHES
+  )
+}
+
+/**
  * Validates a form submission and relays it to EmailJS.
  * @param {Request} request
  * @returns {Promise<Response>}
@@ -101,6 +120,12 @@ export default async request => {
   const {serviceId, templateId, fields: names, required} = FORMS[body.form]
   const fields = pickFields(names, body.fields)
   if (!isValid(required, fields)) return reply(400, false)
+
+  // Random-string filter
+  if (FILTERED_FIELDS.some(name => looksRandom(fields[name] ?? ""))) {
+    console.log("send-form: dropped, random-looking text", body.form)
+    return reply(200, true)
+  }
 
   const {EMAILJS_PUBLIC_KEY, EMAILJS_PRIVATE_KEY} = process.env
   if (!EMAILJS_PUBLIC_KEY || !EMAILJS_PRIVATE_KEY) {
