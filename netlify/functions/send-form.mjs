@@ -1,8 +1,10 @@
 import {HONEYPOT_FIELD} from "../../src/utils/honeypotField.mjs"
+import {TOO_FAST_STATUS} from "../../src/utils/tooFast.mjs"
 
 // EmailJS settings
 const EMAILJS_URL = "https://api.emailjs.com/api/v1.0/email/send"
 const MAX_FIELD_LENGTH = 5000
+const MIN_ELAPSED_MS = 3000
 
 // Accepted forms
 const FORMS = {
@@ -88,6 +90,12 @@ export default async request => {
   if (body.fields?.[HONEYPOT_FIELD]) {
     console.log("send-form: dropped, honeypot filled", body.form)
     return reply(200, true)
+  }
+
+  // Time check
+  if (!(Number.isFinite(body.elapsedMs) && body.elapsedMs >= MIN_ELAPSED_MS)) {
+    console.log("send-form: rejected, sent too fast", body.form)
+    return reply(TOO_FAST_STATUS, false)
   }
 
   const {serviceId, templateId, fields: names, required} = FORMS[body.form]

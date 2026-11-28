@@ -3,6 +3,7 @@ import "./audit-form.scss"
 import Button from "../button/Button"
 import Honeypot from "../honeypot/Honeypot"
 import submitForm from "../../utils/submitForm"
+import {TOO_FAST_MESSAGE} from "../../utils/tooFast.mjs"
 
 const AuditForm = () => {
   const [isOpen, setIsOpen] = useState(false)
@@ -11,6 +12,7 @@ const AuditForm = () => {
   const [selectedOption, setSelectedOption] = useState("")
   const dropdownRef = useRef(null)
   const form = useRef()
+  const [renderedAt] = useState(() => performance.now())
 
   const [focusedFields, setFocusedFields] = useState({
     name: false,
@@ -62,7 +64,7 @@ const AuditForm = () => {
       return
     }
 
-    submitForm("audit", form.current).then(
+    submitForm("audit", form.current, renderedAt).then(
       result => {
         setModalContent({
           title: "Message Sent!",
@@ -75,7 +77,9 @@ const AuditForm = () => {
       error => {
         setModalContent({
           title: "Oops!",
-          message: (
+          message: error.tooFast ? (
+            TOO_FAST_MESSAGE
+          ) : (
             <span>
               Contact form failed to submit. Please email us at{" "}
               <a className="modal-link" href="mailto:hekateknyc@gmail.com">

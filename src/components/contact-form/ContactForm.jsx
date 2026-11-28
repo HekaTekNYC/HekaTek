@@ -3,11 +3,13 @@ import React, {useRef, useState} from "react"
 import Button from "../button/Button"
 import Honeypot from "../honeypot/Honeypot"
 import submitForm from "../../utils/submitForm"
+import {TOO_FAST_MESSAGE} from "../../utils/tooFast.mjs"
 
 import "./contact-form.scss"
 
 const ContactForm = () => {
   const form = useRef()
+  const [renderedAt] = useState(() => performance.now())
   const [showModal, setShowModal] = useState(false)
   const [modalContent, setModalContent] = useState({title: "", message: ""})
   const [firstNameFocused, setFirstNameFocused] = useState(false)
@@ -74,7 +76,7 @@ const ContactForm = () => {
       return
     }
 
-    submitForm("contact", form.current).then(
+    submitForm("contact", form.current, renderedAt).then(
       result => {
         setModalContent({
           title: "Message Sent!",
@@ -86,7 +88,9 @@ const ContactForm = () => {
       error => {
         setModalContent({
           title: "Oops!",
-          message: (
+          message: error.tooFast ? (
+            TOO_FAST_MESSAGE
+          ) : (
             <span>
               Contact form failed to submit. Please feel free to email us at{" "}
               <a className="modal-link" href="mailto:hekateknyc@gmail.com">
