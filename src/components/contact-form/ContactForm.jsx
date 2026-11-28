@@ -1,6 +1,7 @@
 import React, {useRef, useState} from "react"
 
 import Button from "../button/Button"
+import Honeypot from "../honeypot/Honeypot"
 import submitForm from "../../utils/submitForm"
 
 import "./contact-form.scss"
@@ -108,6 +109,7 @@ const ContactForm = () => {
     <>
       <div className="contact-form-container">
         <form ref={form} onSubmit={sendEmail} className="form">
+          <Honeypot />
           <h3 className="contact-form-header">Send a Message</h3>
           <div className="form-group contact-name">
             <div className="first-name">

@@ -1,3 +1,5 @@
+import {HONEYPOT_FIELD} from "../../src/utils/honeypotField.mjs"
+
 // EmailJS settings
 const EMAILJS_URL = "https://api.emailjs.com/api/v1.0/email/send"
 const MAX_FIELD_LENGTH = 5000
@@ -81,6 +83,12 @@ export default async request => {
 
   const body = await readBody(request)
   if (!body || !Object.hasOwn(FORMS, body.form)) return reply(400, false)
+
+  // Honeypot
+  if (body.fields?.[HONEYPOT_FIELD]) {
+    console.log("send-form: dropped, honeypot filled", body.form)
+    return reply(200, true)
+  }
 
   const {serviceId, templateId, fields: names, required} = FORMS[body.form]
   const fields = pickFields(names, body.fields)

@@ -1,6 +1,7 @@
 import {useState, useEffect, useRef} from "react"
 import "./audit-form.scss"
 import Button from "../button/Button"
+import Honeypot from "../honeypot/Honeypot"
 import submitForm from "../../utils/submitForm"
 
 const AuditForm = () => {
@@ -93,6 +94,7 @@ const AuditForm = () => {
     <>
       <div className="audit-form-container">
         <form ref={form} onSubmit={sendEmail} className="audit-form">
+          <Honeypot />
           <h3 className="audit-form-header">FREE WEBSITE REVIEW</h3>
           <div className="two-input">
             <div className="audit-form-group">
