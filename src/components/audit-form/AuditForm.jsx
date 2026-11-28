@@ -1,7 +1,9 @@
 import {useState, useEffect, useRef} from "react"
-import emailjs from "@emailjs/browser"
 import "./audit-form.scss"
 import Button from "../button/Button"
+import Honeypot from "../honeypot/Honeypot"
+import submitForm from "../../utils/submitForm"
+import {TOO_FAST_MESSAGE} from "../../utils/tooFast.mjs"
 
 const AuditForm = () => {
   const [isOpen, setIsOpen] = useState(false)
@@ -10,6 +12,7 @@ const AuditForm = () => {
   const [selectedOption, setSelectedOption] = useState("")
   const dropdownRef = useRef(null)
   const form = useRef()
+  const [renderedAt] = useState(() => performance.now())
 
   const [focusedFields, setFocusedFields] = useState({
     name: false,
@@ -61,45 +64,41 @@ const AuditForm = () => {
       return
     }
 
-    emailjs
-      .sendForm(
-        "service_z5mt0wl",
-        "template_05i5woc",
-        form.current,
-        "3M9sCaTmKUO1g2SRA"
-      )
-      .then(
-        result => {
-          setModalContent({
-            title: "Message Sent!",
-            message: "We will get back to you within 48 hours.",
-          })
-          setShowModal(true)
-          form.current.reset()
-          setSelectedOption("")
-        },
-        error => {
-          setModalContent({
-            title: "Oops!",
-            message: (
-              <span>
-                Contact form failed to submit. Please email us at{" "}
-                <a className="modal-link" href="mailto:hekateknyc@gmail.com">
-                  hekateknyc@gmail.com
-                </a>
-                .
-              </span>
-            ),
-          })
-          setShowModal(true)
-        }
-      )
+    submitForm("audit", form.current, renderedAt).then(
+      result => {
+        setModalContent({
+          title: "Message Sent!",
+          message: "We will get back to you within 48 hours.",
+        })
+        setShowModal(true)
+        form.current.reset()
+        setSelectedOption("")
+      },
+      error => {
+        setModalContent({
+          title: "Oops!",
+          message: error.tooFast ? (
+            TOO_FAST_MESSAGE
+          ) : (
+            <span>
+              Contact form failed to submit. Please email us at{" "}
+              <a className="modal-link" href="mailto:hekateknyc@gmail.com">
+                hekateknyc@gmail.com
+              </a>
+              .
+            </span>
+          ),
+        })
+        setShowModal(true)
+      }
+    )
   }
 
   return (
     <>
       <div className="audit-form-container">
         <form ref={form} onSubmit={sendEmail} className="audit-form">
+          <Honeypot />
           <h3 className="audit-form-header">FREE WEBSITE REVIEW</h3>
           <div className="two-input">
             <div className="audit-form-group">
