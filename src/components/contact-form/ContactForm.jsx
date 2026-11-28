@@ -1,7 +1,7 @@
 import React, {useRef, useState} from "react"
-import emailjs from "@emailjs/browser"
 
 import Button from "../button/Button"
+import submitForm from "../../utils/submitForm"
 
 import "./contact-form.scss"
 
@@ -73,37 +73,30 @@ const ContactForm = () => {
       return
     }
 
-    emailjs
-      .sendForm(
-        "service_k3llmpr",
-        "template_333qtvl",
-        form.current,
-        "3M9sCaTmKUO1g2SRA"
-      )
-      .then(
-        result => {
-          setModalContent({
-            title: "Message Sent!",
-            message: "We will get back to you within 48 hours.",
-          })
-          setShowModal(true)
-          form.current.reset()
-        },
-        error => {
-          setModalContent({
-            title: "Oops!",
-            message: (
-              <span>
-                Contact form failed to submit. Please feel free to email us at{" "}
-                <a className="modal-link" href="mailto:hekateknyc@gmail.com">
-                  hekateknyc@gmail.com.
-                </a>
-              </span>
-            ),
-          })
-          setShowModal(true)
-        }
-      )
+    submitForm("contact", form.current).then(
+      result => {
+        setModalContent({
+          title: "Message Sent!",
+          message: "We will get back to you within 48 hours.",
+        })
+        setShowModal(true)
+        form.current.reset()
+      },
+      error => {
+        setModalContent({
+          title: "Oops!",
+          message: (
+            <span>
+              Contact form failed to submit. Please feel free to email us at{" "}
+              <a className="modal-link" href="mailto:hekateknyc@gmail.com">
+                hekateknyc@gmail.com.
+              </a>
+            </span>
+          ),
+        })
+        setShowModal(true)
+      }
+    )
   }
 
   const isValidEmail = email => {

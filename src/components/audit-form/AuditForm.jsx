@@ -1,7 +1,7 @@
 import {useState, useEffect, useRef} from "react"
-import emailjs from "@emailjs/browser"
 import "./audit-form.scss"
 import Button from "../button/Button"
+import submitForm from "../../utils/submitForm"
 
 const AuditForm = () => {
   const [isOpen, setIsOpen] = useState(false)
@@ -61,39 +61,32 @@ const AuditForm = () => {
       return
     }
 
-    emailjs
-      .sendForm(
-        "service_z5mt0wl",
-        "template_05i5woc",
-        form.current,
-        "3M9sCaTmKUO1g2SRA"
-      )
-      .then(
-        result => {
-          setModalContent({
-            title: "Message Sent!",
-            message: "We will get back to you within 48 hours.",
-          })
-          setShowModal(true)
-          form.current.reset()
-          setSelectedOption("")
-        },
-        error => {
-          setModalContent({
-            title: "Oops!",
-            message: (
-              <span>
-                Contact form failed to submit. Please email us at{" "}
-                <a className="modal-link" href="mailto:hekateknyc@gmail.com">
-                  hekateknyc@gmail.com
-                </a>
-                .
-              </span>
-            ),
-          })
-          setShowModal(true)
-        }
-      )
+    submitForm("audit", form.current).then(
+      result => {
+        setModalContent({
+          title: "Message Sent!",
+          message: "We will get back to you within 48 hours.",
+        })
+        setShowModal(true)
+        form.current.reset()
+        setSelectedOption("")
+      },
+      error => {
+        setModalContent({
+          title: "Oops!",
+          message: (
+            <span>
+              Contact form failed to submit. Please email us at{" "}
+              <a className="modal-link" href="mailto:hekateknyc@gmail.com">
+                hekateknyc@gmail.com
+              </a>
+              .
+            </span>
+          ),
+        })
+        setShowModal(true)
+      }
+    )
   }
 
   return (
