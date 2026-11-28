@@ -1,6 +1,5 @@
 import {defineConfig} from "vite"
 import react from "@vitejs/plugin-react"
-import {terser} from "rollup-plugin-terser"
 import viteCompression from "vite-plugin-compression"
 import svgr from "vite-plugin-svgr"
 
@@ -15,15 +14,15 @@ export default defineConfig({
       ext: ".br",
       threshold: 10240,
     }),
-    terser({
+  ],
+  build: {
+    minify: "terser",
+    terserOptions: {
       compress: {
         drop_console: true,
         drop_debugger: true,
       },
-    }),
-  ],
-  build: {
-    minify: "terser",
+    },
     outDir: "build",
     rollupOptions: {
       output: {
