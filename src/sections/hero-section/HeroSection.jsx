@@ -21,9 +21,10 @@ const HeroSection = () => {
               <br />
               TRANSFORM
             </h1>
+            <p className="hero-subheader">We build software.</p>
             <p className="hero-subheader">
-              Unleash the full potential of your online presence with a
-              custom-coded website, tailored exclusively for your business.
+              Our own apps, plus custom-coded websites for businesses that want
+              more than a template. A two-person Brooklyn studio.
             </p>
             <Button
               text={"Schedule a Meeting"}
@@ -36,9 +37,12 @@ const HeroSection = () => {
             <div className="hero-video-container">
               <Suspense fallback={<div>Loading...</div>}>
                 <VideoComponent
-                  src={
-                    "https://ik.imagekit.io/snjtzh7cg/Hekatek/abstract-hero-og.mp4?updatedAt=1723124823587"
-                  }
+                  sources={[
+                    {
+                      src: "https://ik.imagekit.io/snjtzh7cg/Hekatek/abstract-hero-og.mp4?updatedAt=1723124823587",
+                      type: "video/mp4",
+                    },
+                  ]}
                   alt={"abstract purple design"}
                   width="1920"
                   height="1080"
