@@ -228,3 +228,15 @@
     }
   }
 }
+
+/* Short screens (≤740px tall) */
+@media (max-height: 740px) {
+  .hero-container {
+    height: auto;
+    min-height: calc(100vh - 145px);
+  }
+
+  .hero-top {
+    padding: 20px 0 30px;
+  }
+}
