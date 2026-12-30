@@ -1,9 +1,11 @@
 import ProductBkrndpng from "../../assets/images/product-bkrnd.png"
 import ProductBkrndwebp from "../../assets/images/product-bkrnd.webp"
 
+import Video from "../video/Video"
+
 import "./product-card.scss"
 
-const ProductCard = ({img, id, deg, scale, aLink, webp}) => {
+const ProductCard = ({img, id, deg, scale, aLink, webp, video}) => {
   console.log("Rendering ProductCard with id:", id)
   return (
     <div className="product-card-container" key={id}>
@@ -32,27 +34,38 @@ const ProductCard = ({img, id, deg, scale, aLink, webp}) => {
       <div className="glass-container">
         <div className="image-container">
           <a href={aLink} target="_blank" rel="noopener noreferrer">
-            <picture>
-              <source
-                srcSet={webp}
-                type="image/webp"
-                media="(min-width: 300px)"
-              />
-              <source
-                srcSet={img.src}
-                type="image/png"
-                media="(min-width: 300px)"
-              />
-              <img
-                loading="lazy"
-                decoding="async"
-                src={img.src}
+            {video ? (
+              <Video
+                sources={[
+                  {src: video.webm, type: "video/webm"},
+                  {src: video.mp4, type: "video/mp4"},
+                ]}
+                poster={webp}
                 alt={img.alt}
-                className="product-img"
-                title={img.title}
-                sizes="(max-width: 650px) 100vw, 650px"
               />
-            </picture>
+            ) : (
+              <picture>
+                <source
+                  srcSet={webp}
+                  type="image/webp"
+                  media="(min-width: 300px)"
+                />
+                <source
+                  srcSet={img.src}
+                  type="image/png"
+                  media="(min-width: 300px)"
+                />
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src={img.src}
+                  alt={img.alt}
+                  className="product-img"
+                  title={img.title}
+                  sizes="(max-width: 650px) 100vw, 650px"
+                />
+              </picture>
+            )}
           </a>
         </div>
       </div>

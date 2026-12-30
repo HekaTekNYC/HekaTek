@@ -36,9 +36,12 @@ const HeroSection = () => {
             <div className="hero-video-container">
               <Suspense fallback={<div>Loading...</div>}>
                 <VideoComponent
-                  src={
-                    "https://ik.imagekit.io/snjtzh7cg/Hekatek/abstract-hero-og.mp4?updatedAt=1723124823587"
-                  }
+                  sources={[
+                    {
+                      src: "https://ik.imagekit.io/snjtzh7cg/Hekatek/abstract-hero-og.mp4?updatedAt=1723124823587",
+                      type: "video/mp4",
+                    },
+                  ]}
                   alt={"abstract purple design"}
                   width="1920"
                   height="1080"

@@ -1,7 +1,8 @@
 import {useEffect, useRef} from "react"
 import {useIsVisible} from "../../hooks/use-is-visible"
 
-const VideoComponent = ({src, alt}) => {
+/** Muted looping video that plays while on screen, showing the poster until it can. */
+const VideoComponent = ({sources, poster, alt}) => {
   const {isVisible, targetRef} = useIsVisible(
     {
       root: null,
@@ -29,7 +30,9 @@ const VideoComponent = ({src, alt}) => {
     <span
       ref={targetRef}
       style={{
+        display: "block",
         position: "relative",
+        width: "100%",
         minHeight: "50px",
         height: "100%",
       }}
@@ -40,6 +43,7 @@ const VideoComponent = ({src, alt}) => {
         muted
         autoPlay={true}
         preload="none"
+        poster={poster}
         playsInline
         aria-label={alt}
         style={{
@@ -49,7 +53,9 @@ const VideoComponent = ({src, alt}) => {
           height: "100%",
         }}
       >
-        <source src={src} type="video/mp4" />
+        {sources.map(source => (
+          <source key={source.src} src={source.src} type={source.type} />
+        ))}
         Your browser does not support the video tag. Please try viewing this
         page in a modern browser.
       </video>
