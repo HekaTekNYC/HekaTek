@@ -2,6 +2,7 @@ import ProductCard from "../../components/product-cards/ProductCard"
 import ProductInfo from "../../components/product-info/ProductInfo"
 
 import {
+  ivyAndElder,
   plantHaus,
   perfectView,
   epicTales,
@@ -18,6 +19,7 @@ import "./products-page.scss"
 
 const ProductsPage = () => {
   const productList = [
+    ivyAndElder,
     plantHaus,
     perfectView,
     epicTales,

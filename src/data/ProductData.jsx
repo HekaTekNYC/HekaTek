@@ -18,12 +18,35 @@ import ETwebp from "../assets/images/et.webp"
 import ETpng from "../assets/images/et.png"
 import PVwebp from "../assets/images/pv.webp"
 import PVpng from "../assets/images/pv.png"
+import IvyEwebp from "../assets/images/Ivy&Elder-cover.webp"
+import IvyEpng from "../assets/images/Ivy&Elder-cover.png"
 
-export const plantHaus = {
+export const ivyAndElder = {
   id: 1,
-  name: "Plant Haus",
+  name: "Ivy & Elder",
   deg: 0,
   scale: "X(-1)",
+  desc: "Custom Shopify Liquid Clean Beauty Haircare Store",
+  webp: IvyEwebp,
+  img: {
+    src: IvyEpng,
+    alt: "Ivy & Elder site preview",
+  },
+  video: {
+    webm: "https://ik.imagekit.io/snjtzh7cg/Hekatek/ivy-and-elder-homepage.webm?tr=f-webm",
+    mp4: "https://ik.imagekit.io/snjtzh7cg/Hekatek/ivy-and-elder-homepage.mp4",
+  },
+  info: "A fully custom Shopify store for a clean beauty haircare brand, built from their Figma designs. Shoppers get a smooth, gesture-driven landing page, a quick slide-out cart with discount codes, newsletter sign-up connected to Flodesk, and product pages with an ingredient glossary and blog. The team can edit every section themselves in Shopify, and the site was checked for accessibility and SEO.",
+  stack: "Built with Liquid, CSS, vanilla JavaScript and GSAP.",
+  btn: "View Live",
+  aLink: "https://ivyandelder.com/",
+}
+
+export const plantHaus = {
+  id: 2,
+  name: "Plant Haus",
+  deg: 0,
+  scale: "X(1)",
   desc: "Full Stack E-commerce Plant Shop",
   webp: PHwebp,
   img: {
@@ -36,10 +59,10 @@ export const plantHaus = {
 }
 
 export const perfectView = {
-  id: 2,
+  id: 3,
   name: "PerfectView",
   deg: 0,
-  scale: "X(1)",
+  scale: "X(-1)",
   desc: "AstroJS Window Treatment Installation Site",
   webp: PVwebp,
   img: {
@@ -51,10 +74,10 @@ export const perfectView = {
   aLink: "https://www.perfectviewutah.com",
 }
 export const epicTales = {
-  id: 3,
+  id: 4,
   name: "Epic Tales",
   deg: 180,
-  scale: "X(-1)",
+  scale: "X(1)",
   desc: "AstroJS Pet Care Services Site",
   webp: ETwebp,
   img: {
@@ -66,10 +89,10 @@ export const epicTales = {
   aLink: "https://epictails.netlify.app/",
 }
 export const weFund = {
-  id: 4,
+  id: 5,
   name: "WeFund",
   deg: 180,
-  scale: "X(1)",
+  scale: "X(-1)",
   desc: "Crowdfunding Platform Site",
   webp: WeFundWebp,
   img: {
@@ -81,10 +104,10 @@ export const weFund = {
   aLink: "https://wefund-crowdfunding.netlify.app/",
 }
 export const creativeLoft = {
-  id: 5,
+  id: 6,
   name: "Creative Loft",
   deg: 1800,
-  scale: "X(-1)",
+  scale: "X(1)",
   desc: "AstroJS Coworking Space Site",
   webp: CLWebp,
   img: {
@@ -97,10 +120,10 @@ export const creativeLoft = {
 }
 
 export const walkAngels = {
-  id: 6,
+  id: 7,
   name: "Walk with Angels",
   deg: 0,
-  scale: "X(1)",
+  scale: "X(-1)",
   desc: "Volunteer Work",
   webp: WWAwebp,
   img: {
@@ -113,10 +136,10 @@ export const walkAngels = {
 }
 
 export const riversEdge = {
-  id: 7,
+  id: 8,
   name: "River's Edge",
   deg: 0,
-  scale: "X(-1)",
+  scale: "Y(1)",
   desc: "A React-Powered Gourmet Restaurant Site",
   webp: REwebp,
   img: {
@@ -129,10 +152,10 @@ export const riversEdge = {
 }
 
 export const interviewIQ = {
-  id: 8,
+  id: 9,
   name: "InterviewIQ",
   deg: 180,
-  scale: "Y(1)",
+  scale: "Y(-1)",
   desc: "Full Stack Flashcard Application",
   webp: IIQwebp,
   img: {
@@ -145,7 +168,7 @@ export const interviewIQ = {
 }
 
 export const dangoDB = {
-  id: 9,
+  id: 10,
   name: "dangoDb",
   deg: 180,
   scale: "Y(-1)",
@@ -161,7 +184,7 @@ export const dangoDB = {
 }
 
 export const ad3lie = {
-  id: 10,
+  id: 11,
   name: "Ad3lie",
   deg: 0,
   scale: "Y(-1)",
