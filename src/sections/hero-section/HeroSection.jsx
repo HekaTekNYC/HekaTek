@@ -21,9 +21,10 @@ const HeroSection = () => {
               <br />
               TRANSFORM
             </h1>
+            <p className="hero-subheader">We build software.</p>
             <p className="hero-subheader">
-              Unleash the full potential of your online presence with a
-              custom-coded website, tailored exclusively for your business.
+              Our own apps, plus custom-coded websites for businesses that want
+              more than a template. A two-person Brooklyn studio.
             </p>
             <Button
               text={"Schedule a Meeting"}
