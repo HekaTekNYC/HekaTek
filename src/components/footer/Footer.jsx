@@ -10,7 +10,7 @@ const Footer = () => {
         <footer className="footer-container">
           <h3 className="footer-logo">Hekatek</h3>
           <div className="copyright">
-            <p>&copy; 2025 Hekatek | All rights reserved.</p>
+            <p>&copy; 2026 Hekatek | All rights reserved.</p>
           </div>
           <div className="footer-icons">
             <a
